@@ -1,0 +1,1155 @@
+/* ==========================================================================
+   Singapore Simplified - Flat Editorial Design System
+   Passport Sand (#F4EFE6) + Civic Navy (#172A45) + SG Vermilion (#C83E37)
+   Zero floating white boxes. Crisp hairlines, real photography, sharp type.
+   ========================================================================== */
+
+:root {
+  --vermilion: #C83E37;
+  --vermilion-dark: #A62F29;
+  --navy: #172A45;
+  --navy-light: #223B5E;
+  --sand: #F4EFE6;
+  --sand-deep: #EAE2D3;
+  --white: #FFFFFF;
+  --slate: #4F5B6B;
+  --rule: rgba(23, 42, 69, 0.18);
+  --rule-strong: rgba(23, 42, 69, 0.35);
+  --rule-light: rgba(244, 239, 230, 0.22);
+  --teal: #1E7F74;
+  --brass: #B5892E;
+
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+section[id],
+#faq {
+  scroll-margin-top: 88px;
+}
+
+body {
+  margin: 0;
+  background-color: var(--sand);
+  color: var(--navy);
+  font-family: var(--font-body);
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+.container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* Editorial Kickers & Headers */
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--vermilion);
+}
+
+.eyebrow--light {
+  color: #E6C173;
+}
+
+.section-head {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 32px;
+  align-items: end;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 40px;
+}
+
+.section-head h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.2vw, 2.65rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  margin: 10px 0 0;
+}
+
+.section-head p {
+  margin: 0;
+  color: var(--slate);
+  font-size: 1rem;
+  max-width: 460px;
+  justify-self: end;
+}
+
+/* Buttons (Sharp architectural corners, zero soft pill-SaaS feel) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border-radius: 3px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  letter-spacing: 0.01em;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn--primary {
+  background-color: var(--vermilion);
+  color: var(--white);
+}
+
+.btn--primary:hover {
+  background-color: var(--vermilion-dark);
+}
+
+.btn--outline {
+  background-color: transparent;
+  border-color: var(--navy);
+  color: var(--navy);
+}
+
+.btn--outline:hover {
+  background-color: var(--navy);
+  color: var(--sand);
+}
+
+.btn--sm {
+  padding: 9px 16px;
+  font-size: 0.86rem;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--vermilion);
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  border-bottom: 1.5px solid transparent;
+  transition: border-color 0.15s ease;
+}
+
+.text-link:hover {
+  border-bottom-color: var(--vermilion);
+}
+
+/* ==========================================================================
+   Navigation
+   ========================================================================== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: rgba(244, 239, 230, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 76px;
+  gap: 24px;
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-lockup__mark {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+
+.brand-lockup__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.brand-lockup__top {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--vermilion);
+}
+
+.brand-lockup__bottom {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  color: var(--vermilion);
+  margin-top: 2px;
+}
+
+.brand-lockup--white .brand-lockup__top,
+.brand-lockup--white .brand-lockup__bottom {
+  color: var(--white);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--navy);
+  transition: color 0.15s ease;
+}
+
+.nav-links a:hover {
+  color: var(--vermilion);
+}
+
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--rule-strong);
+  border-radius: 3px;
+  padding: 8px 10px;
+  color: var(--navy);
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Hero Section (Editorial Split with Real Photo, Zero White Box)
+   ========================================================================== */
+.hero {
+  padding: 56px 0 64px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 52px;
+  align-items: center;
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 4.8vw, 3.85rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin: 14px 0 22px;
+}
+
+.hero__title span {
+  color: var(--vermilion);
+}
+
+.hero__lead {
+  font-size: 1.08rem;
+  color: var(--slate);
+  max-width: 510px;
+  margin: 0 0 30px;
+}
+
+.hero__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+
+.hero__facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 24px;
+  padding-top: 22px;
+  border-top: 1px solid var(--rule);
+  max-width: 500px;
+}
+
+.fact-item {
+  font-size: 0.87rem;
+  color: var(--navy);
+  font-weight: 500;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.fact-item::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background-color: var(--vermilion);
+  flex-shrink: 0;
+  transform: translateY(-1px);
+}
+
+/* Editorial Photo Frame */
+.hero-photo {
+  margin: 0;
+}
+
+.hero-photo__img-wrap {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: var(--sand-deep);
+}
+
+.hero-photo__img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-photo__caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0 0;
+  border-top: 2px solid var(--navy);
+  margin-top: 14px;
+  font-size: 0.85rem;
+}
+
+.hero-photo__caption strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  color: var(--navy);
+}
+
+.hero-photo__caption span {
+  color: var(--slate);
+  font-size: 0.84rem;
+}
+
+/* ==========================================================================
+   Two-Track Editorial Strip (Ruled Columns, Zero Boxes)
+   ========================================================================== */
+.tracks {
+  border-bottom: 1px solid var(--rule);
+}
+
+.tracks__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.track-col {
+  padding: 44px 0;
+}
+
+.track-col:first-child {
+  padding-right: 44px;
+  border-right: 1px solid var(--rule);
+}
+
+.track-col:last-child {
+  padding-left: 44px;
+}
+
+.track-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--teal);
+  font-weight: 500;
+}
+
+.track-label--brass {
+  color: #8C6616;
+}
+
+.track-col h3 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin: 10px 0 10px;
+  line-height: 1.2;
+}
+
+.track-col p {
+  margin: 0 0 18px;
+  color: var(--slate);
+  font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   Free Guides & Tools/Apps Sections (Flat Editorial, Zero White Boxes)
+   ========================================================================== */
+.guides-section,
+.tools-section {
+  padding: 76px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.guides-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px 48px;
+}
+
+.guide-col {
+  border-top: 2px solid var(--navy);
+  padding-top: 18px;
+}
+
+.guide-col__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+}
+
+.guide-col__tag {
+  color: var(--vermilion);
+  font-weight: 500;
+}
+
+.guide-col__num {
+  color: var(--slate);
+}
+
+.guide-col h3 {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 800;
+  margin: 0 0 8px;
+  line-height: 1.25;
+}
+
+.guide-col__summary {
+  margin: 0 0 12px;
+  font-size: 0.92rem;
+  color: var(--slate);
+}
+
+.guide-col__list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.88rem;
+  color: var(--navy);
+}
+
+.guide-col__list li {
+  margin-bottom: 6px;
+}
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.kopi-tool {
+  background-color: var(--sand-deep);
+  border-top: 3px solid var(--vermilion);
+  padding: 28px;
+}
+
+.kopi-tool h3 {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 800;
+  margin: 0 0 6px;
+}
+
+.kopi-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+}
+
+.kopi-output {
+  margin-top: 14px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+
+.kopi-output__label {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--slate);
+}
+
+.kopi-output__phrase {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--vermilion);
+  margin: 4px 0;
+}
+
+.kopi-output__desc {
+  font-size: 0.9rem;
+  color: var(--navy);
+}
+
+.apps-roadmap {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.app-row {
+  border-top: 1px solid var(--rule);
+  padding-top: 18px;
+}
+
+.app-row h3 {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 800;
+  margin: 0 0 8px;
+}
+
+.app-row p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--slate);
+}
+
+/* ==========================================================================
+   Curated Experiences (Editorial Photo + Ruled Columns, Zero White Cards)
+   ========================================================================== */
+.catalog {
+  padding: 76px 0 84px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 40px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.filter-btn {
+  background: none;
+  border: none;
+  border-bottom: 2.5px solid transparent;
+  padding: 0 0 12px;
+  margin-bottom: -1px;
+  font-size: 0.93rem;
+  font-weight: 600;
+  color: var(--slate);
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.filter-btn:hover {
+  color: var(--navy);
+}
+
+.filter-btn.is-active {
+  color: var(--navy);
+  border-bottom-color: var(--vermilion);
+}
+
+.tours-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 44px 32px;
+}
+
+.tour-entry {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 24px;
+}
+
+.tour-entry__photo {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: var(--sand-deep);
+  margin-bottom: 16px;
+}
+
+.tour-entry__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.tour-entry:hover .tour-entry__photo img {
+  transform: scale(1.03);
+}
+
+.tour-entry__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 8px;
+}
+
+.tour-entry__track {
+  color: var(--vermilion);
+  font-weight: 500;
+}
+
+.tour-entry__track--teal {
+  color: var(--teal);
+}
+
+.tour-entry__track--brass {
+  color: #8C6616;
+}
+
+.tour-entry__code {
+  color: var(--slate);
+}
+
+.tour-entry h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.24;
+  margin: 0 0 10px;
+}
+
+.tour-entry__question {
+  font-size: 0.92rem;
+  color: var(--slate);
+  margin: 0 0 14px;
+}
+
+.tour-entry__tags {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--slate);
+  margin-bottom: 16px;
+}
+
+.tour-entry__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  font-size: 0.85rem;
+  color: var(--slate);
+}
+
+/* ==========================================================================
+   Learning Journeys (Civic Navy Editorial Band)
+   ========================================================================== */
+.lj-section {
+  background-color: var(--navy);
+  color: var(--sand);
+  padding: 84px 0;
+}
+
+.lj-section .section-head {
+  border-bottom-color: var(--rule-light);
+}
+
+.lj-section .section-head p {
+  color: rgba(244, 239, 230, 0.78);
+}
+
+.lj-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 36px;
+  margin-bottom: 48px;
+}
+
+.lj-col {
+  border-top: 1px solid var(--rule-light);
+  padding-top: 20px;
+}
+
+.lj-col__num {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: #E6C173;
+  margin-bottom: 10px;
+}
+
+.lj-col h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0 0 8px;
+  color: var(--white);
+}
+
+.lj-col p {
+  margin: 0;
+  font-size: 0.93rem;
+  color: rgba(244, 239, 230, 0.78);
+}
+
+.lj-cta-strip {
+  border-top: 1px solid var(--rule-light);
+  border-bottom: 1px solid var(--rule-light);
+  padding: 28px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.lj-cta-strip h4 {
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+  margin: 0 0 4px;
+  color: var(--white);
+}
+
+.lj-cta-strip p {
+  margin: 0;
+  font-size: 0.93rem;
+  color: rgba(244, 239, 230, 0.78);
+}
+
+/* ==========================================================================
+   Why Singapore Simplified (Clean Numbered Editorial Columns, Zero Boxes)
+   ========================================================================== */
+.pillars {
+  padding: 80px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.pillar-col {
+  border-top: 2px solid var(--navy);
+  padding-top: 18px;
+}
+
+.pillar-col__num {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--vermilion);
+  margin-bottom: 10px;
+}
+
+.pillar-col h3 {
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  font-weight: 800;
+  margin: 0 0 8px;
+}
+
+.pillar-col p {
+  margin: 0;
+  font-size: 0.91rem;
+  color: var(--slate);
+}
+
+/* ==========================================================================
+   FAQ & Enquiry Section (Flat on Sand Canvas, Ruled Dividers)
+   ========================================================================== */
+.enquiry-section {
+  padding: 80px 0 92px;
+}
+
+.enquiry-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.faq-list {
+  margin-top: 28px;
+  border-top: 1px solid var(--rule);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--rule);
+}
+
+.faq-item summary {
+  padding: 18px 0;
+  font-weight: 600;
+  font-size: 0.97rem;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  color: var(--vermilion);
+}
+
+.faq-item[open] summary::after {
+  content: "-";
+}
+
+.faq-item p {
+  margin: 0;
+  padding: 0 0 18px;
+  font-size: 0.92rem;
+  color: var(--slate);
+}
+
+/* Enquiry Form Panel (Flat Sand-Deep tint with crisp 1px rule, zero white box) */
+.form-panel {
+  background-color: var(--sand-deep);
+  border-top: 3px solid var(--navy);
+  padding: 32px;
+}
+
+.form-tabs {
+  display: flex;
+  gap: 20px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 24px;
+}
+
+.form-tab {
+  border: none;
+  background: none;
+  padding: 0 0 10px;
+  margin-bottom: -1px;
+  border-bottom: 2.5px solid transparent;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--slate);
+  cursor: pointer;
+}
+
+.form-tab.is-active {
+  color: var(--navy);
+  border-bottom-color: var(--vermilion);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.field {
+  margin-bottom: 16px;
+}
+
+.field label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: var(--navy);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid rgba(23, 42, 69, 0.25);
+  border-radius: 2px;
+  font-size: 0.93rem;
+  color: var(--navy);
+  background-color: var(--sand);
+  transition: border-color 0.15s ease;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--vermilion);
+}
+
+.form-success {
+  display: none;
+  padding: 14px 16px;
+  border-left: 3px solid var(--teal);
+  background-color: rgba(30, 127, 116, 0.1);
+  color: var(--navy);
+  font-size: 0.9rem;
+  margin-top: 16px;
+}
+
+.form-success.is-visible {
+  display: block;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.footer {
+  background-color: var(--navy);
+  color: rgba(244, 239, 230, 0.82);
+  padding: 60px 0 36px;
+}
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 36px;
+  padding-bottom: 36px;
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.footer p {
+  font-size: 0.9rem;
+  max-width: 340px;
+  margin: 14px 0 0;
+}
+
+.footer h4 {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #E6C173;
+  margin: 0 0 14px;
+}
+
+.footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 0.9rem;
+}
+
+.footer a:hover {
+  color: var(--white);
+}
+
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 24px;
+  font-size: 0.82rem;
+  color: rgba(244, 239, 230, 0.6);
+}
+
+/* ==========================================================================
+   Modal (Editorial Sand Sheet, Sharp Corners)
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(23, 42, 69, 0.65);
+  backdrop-filter: blur(3px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 60;
+}
+
+.modal-backdrop.is-open {
+  display: flex;
+}
+
+.modal {
+  background-color: var(--sand);
+  border-top: 4px solid var(--vermilion);
+  max-width: 600px;
+  width: 100%;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 28px 32px;
+  position: relative;
+}
+
+.modal__close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--rule-strong);
+  background: transparent;
+  color: var(--navy);
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal h3 {
+  font-family: var(--font-display);
+  font-size: 1.48rem;
+  font-weight: 800;
+  margin: 10px 0 8px;
+  line-height: 1.2;
+}
+
+.modal__meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 14px 0;
+  margin: 16px 0 18px;
+  font-size: 0.86rem;
+}
+
+.modal__list {
+  padding-left: 18px;
+  margin: 10px 0 22px;
+  color: var(--slate);
+  font-size: 0.93rem;
+}
+
+.modal__list li {
+  margin-bottom: 6px;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 960px) {
+  .hero__grid,
+  .section-head,
+  .enquiry-grid,
+  .tools-grid {
+    grid-template-columns: 1fr;
+  }
+  .section-head p {
+    justify-self: start;
+  }
+  .tours-grid,
+  .lj-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pillars-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .footer__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .nav-links,
+  .nav-actions {
+    display: none;
+  }
+  .menu-toggle {
+    display: inline-flex;
+  }
+  .navbar.is-mobile-open .nav-links {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 76px;
+    left: 0;
+    right: 0;
+    background-color: var(--sand);
+    border-bottom: 1px solid var(--rule);
+    padding: 20px 28px;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .tracks__grid,
+  .guides-grid,
+  .kopi-controls,
+  .tours-grid,
+  .lj-columns,
+  .pillars-grid,
+  .form-row,
+  .footer__grid {
+    grid-template-columns: 1fr;
+  }
+  .track-col:first-child {
+    padding-right: 0;
+    border-right: none;
+    border-bottom: 1px solid var(--rule);
+  }
+  .track-col:last-child {
+    padding-left: 0;
+  }
+  .hero {
+    padding: 36px 0 44px;
+  }
+  .form-panel {
+    padding: 24px;
+  }
+}

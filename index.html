@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Singapore Simplified | Walking Tours &amp; Learning Journeys</title>
+  <meta name="description" content="See Singapore. Actually understand it. Free plain-English guides, simple everyday tools, small-group walking tours, and curriculum-aligned Learning Journeys for schools." />
+  <link rel="canonical" href="https://singaporesimplified.com/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://singaporesimplified.com/" />
+  <meta property="og:title" content="Singapore Simplified | See Singapore. Actually understand it." />
+  <meta property="og:description" content="Plain-English Singapore guides, everyday utility tools, small-group walking tours, and school Learning Journeys." />
+  <meta property="og:image" content="https://singaporesimplified.com/images/hero-singapore.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#F4EFE6" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="#" class="brand-lockup" aria-label="Singapore Simplified Home">
+        <svg class="brand-lockup__mark" viewBox="0 0 80 88" fill="none" aria-hidden="true">
+          <path d="M62 18H30C20.6 18 13 25.2 13 34C13 42.8 20.6 49.5 30 49.5H50C59.4 49.5 67 56.2 67 65C67 73.8 59.4 80.5 50 80.5H18" stroke="#C83E37" stroke-width="7.2" stroke-linecap="round"/>
+          <circle cx="66" cy="18" r="8" fill="#F4EFE6" stroke="#C83E37" stroke-width="6"/>
+          <circle cx="14" cy="80.5" r="8" fill="#F4EFE6" stroke="#C83E37" stroke-width="6"/>
+        </svg>
+        <span class="brand-lockup__text">
+          <span class="brand-lockup__top">SINGAPORE</span>
+          <span class="brand-lockup__bottom">SIMPLIFIED</span>
+        </span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#guides">Free Guides</a></li>
+        <li><a href="#tools">Tools &amp; Apps</a></li>
+        <li><a href="#experiences" data-jump-filter="tourist">Walking Tours</a></li>
+        <li><a href="#learning-journeys">Schools</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#enquire" class="btn btn--primary btn--sm">Book / Enquire</a>
+      </div>
+
+      <button id="menu-toggle" class="menu-toggle" aria-label="Toggle Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div>
+          <span class="eyebrow">Guides · Everyday Tools · Walking Tours · Learning Journeys</span>
+          <h1 class="hero__title">See Singapore.<br /><span>Actually understand it.</span></h1>
+          <p class="hero__lead">
+            Plain-English guides to taking the MRT, installing the right apps, and ordering at hawker centres, paired with small-group walking tours and school Learning Journeys across the island.
+          </p>
+          <div class="hero__ctas">
+            <a href="#experiences" class="btn btn--primary" data-jump-filter="tourist">Browse Walking Tours →</a>
+            <a href="#guides" class="btn btn--outline">Read Free SG Guides</a>
+          </div>
+
+          <div class="hero__facts">
+            <div class="fact-item">Free transit &amp; hawker guides</div>
+            <div class="fact-item">Small-group walks (max 15 pax)</div>
+            <div class="fact-item">Wireless audio headsets included</div>
+            <div class="fact-item">Simple SG utility tools &amp; apps</div>
+          </div>
+        </div>
+
+        <!-- Real Photography Editorial Frame -->
+        <figure class="hero-photo">
+          <div class="hero-photo__img-wrap">
+            <img src="images/hero-singapore.jpg" alt="Walking through Singapore's heritage shophouses and living neighbourhoods" />
+          </div>
+          <figcaption class="hero-photo__caption">
+            <div>
+              <strong>Singapore 101: How the City Really Works</strong>
+              <span>3-hour orientation walk · Civic Core, HDB &amp; Hawker Culture</span>
+            </div>
+            <button class="text-link" onclick="openTourModal('SS-F001')">Inspect route →</button>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Two-Track Editorial Strip -->
+    <section class="tracks">
+      <div class="container tracks__grid">
+        <div class="track-col">
+          <span class="track-label">01 · For Visitors &amp; Tourists</span>
+          <h3>Go beyond the postcards without feeling lectured.</h3>
+          <p>
+            Built for first-time travellers, stopover guests, and newly arrived expats who want real local context instead of rushed photo stops or dry dates.
+          </p>
+          <a href="#experiences" class="text-link" data-jump-filter="tourist">Browse Tourist Walks →</a>
+        </div>
+
+        <div class="track-col">
+          <span class="track-label track-label--brass">02 · For Schools &amp; Delegations</span>
+          <h3>Curriculum-aligned Learning Journeys, run smoothly.</h3>
+          <p>
+            Turn MOE Social Studies, Geography, History, National Education, and IB/IGCSE themes into vivid on-the-ground fieldwork, with RAMS, audio sets, and sheltered debriefs handled.
+          </p>
+          <a href="#learning-journeys" class="text-link">View School Programmes →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Free Singapore Guides (Top-of-Funnel SEO & Practical Help) -->
+    <section id="guides" class="guides-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Free Practical Guides</span>
+            <h2>Everything you need before stepping off the plane.</h2>
+          </div>
+          <p>Short, clear cheat-sheets on trains, buses, apps, and hawker centres, written by locals without tourist-blog fluff.</p>
+        </div>
+
+        <div id="guides-grid" class="guides-grid"></div>
+      </div>
+    </section>
+
+    <!-- Simple Utility Tools & Upcoming Mobile Apps -->
+    <section id="tools" class="tools-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Tools &amp; Simple Apps</span>
+            <h2>Useful little tools for getting around Singapore.</h2>
+          </div>
+          <p>Try our Kopi &amp; Teh order decoder right here, and follow our upcoming lightweight iOS and Android utility apps built for visitors and locals.</p>
+        </div>
+
+        <div class="tools-grid">
+          <!-- Live Interactive Mini Tool: Kopi & Teh Decoder -->
+          <div class="kopi-tool">
+            <div class="guide-col__head" style="margin-bottom:10px;">
+              <span class="guide-col__tag">Try It Live · Web Tool</span>
+              <span class="guide-col__num">TOOL 01</span>
+            </div>
+            <h3>Kopi &amp; Teh Order Decoder</h3>
+            <p style="color:var(--slate);font-size:0.9rem;margin:0 0 18px;">Pick how you take your coffee or tea, then read the exact local order at any hawker stall.</p>
+
+            <div class="kopi-controls">
+              <div class="field">
+                <label for="kopi-base">Drink</label>
+                <select id="kopi-base">
+                  <option value="Kopi">Coffee (Kopi)</option>
+                  <option value="Teh">Tea (Teh)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="kopi-milk">Milk</label>
+                <select id="kopi-milk">
+                  <option value="condensed">Sweet Condensed</option>
+                  <option value="evap">Evaporated (Less Rich)</option>
+                  <option value="none">Black (No Milk)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="kopi-sugar">Sweetness</label>
+                <select id="kopi-sugar">
+                  <option value="regular">Regular</option>
+                  <option value="less">Less Sugar</option>
+                  <option value="none">No Sugar</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="kopi-temp">Temp</label>
+                <select id="kopi-temp">
+                  <option value="hot">Hot</option>
+                  <option value="iced">Iced</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="kopi-output">
+              <span class="kopi-output__label">Say this at the stall:</span>
+              <div id="kopi-result" class="kopi-output__phrase">"Kopi"</div>
+              <div id="kopi-explain" class="kopi-output__desc">Local roasted coffee, with sweet condensed milk, served hot.</div>
+            </div>
+          </div>
+
+          <!-- Upcoming Simple Apps Column -->
+          <div class="apps-roadmap">
+            <div class="app-row">
+              <div class="guide-col__head">
+                <span class="guide-col__tag" style="color:var(--teal);">In Development · iOS &amp; Android</span>
+                <span class="guide-col__num">APP 01</span>
+              </div>
+              <h3>SG Bus Simplified</h3>
+              <p>Zero-clutter live Singapore bus arrival timings powered by official LTA DataMall feeds. Big readable numbers, nearest stops, and instant load indicators.</p>
+            </div>
+
+            <div class="app-row">
+              <div class="guide-col__head">
+                <span class="guide-col__tag" style="color:#8C6616;">Planned · iOS &amp; Android</span>
+                <span class="guide-col__num">APP 02</span>
+              </div>
+              <h3>SG MRT Map &amp; Tourist Exits</h3>
+              <p>Clean offline MRT map that actually tells you which exit to take for Merlion Park, Chinatown Complex, Gardens by the Bay, and every major neighbourhood.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filterable Tour & Learning Journey Catalog -->
+    <section id="experiences" class="catalog">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Curated Experiences</span>
+            <h2>One island, decoded through real streets and stories.</h2>
+          </div>
+          <p>Every experience is built around a clear big question and memorable takeaways. Available as small-group walks, private tours, or structured school Learning Journeys.</p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter experiences">
+          <button class="filter-btn is-active" data-filter="all">All Experiences</button>
+          <button class="filter-btn" data-filter="tourist">Tourist Walking Tours</button>
+          <button class="filter-btn" data-filter="school">School Learning Journeys</button>
+        </div>
+
+        <div id="tours-grid" class="tours-grid"></div>
+      </div>
+    </section>
+
+    <!-- Learning Journeys Deep Dive (Civic Navy) -->
+    <section id="learning-journeys" class="lj-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow eyebrow--light">Schools · Universities · Overseas Delegations</span>
+            <h2>Built for teachers who want depth without the admin headache.</h2>
+          </div>
+          <p>We partner with MOE primary and secondary schools, JCs, international schools, and overseas study groups to deliver structured, engaging fieldwork across Singapore.</p>
+        </div>
+
+        <div class="lj-columns">
+          <div class="lj-col">
+            <div class="lj-col__num">01 / CURRICULUM FIT</div>
+            <h3>MOE, IB &amp; IGCSE Aligned</h3>
+            <p>Tailored framing for Social Studies, Geography (urban living, food and water security), History, National Education (NE), and CCE.</p>
+          </div>
+          <div class="lj-col">
+            <div class="lj-col__num">02 / CLEAR AUDIO</div>
+            <h3>Wireless Audio Sets Included</h3>
+            <p>Every student and teacher receives an IMDA-compliant wireless receiver and earpiece, so nobody strains to hear in busy estates or markets.</p>
+          </div>
+          <div class="lj-col">
+            <div class="lj-col__num">03 / ZERO LOGISTICS STRESS</div>
+            <h3>RAMS, Wet-Weather &amp; GeBIZ Ready</h3>
+            <p>Full Risk Assessment (RAMS), sheltered waypoints, 1:20 to 1:25 guide ratios, optional chartered coaches, and Vendors@Gov / InvoiceNow billing.</p>
+          </div>
+        </div>
+
+        <div class="lj-cta-strip">
+          <div>
+            <h4>Planning a cohort Learning Journey or overseas study delegation?</h4>
+            <p>Tell us your level, theme, and headcount. We will send back a tailored proposal and quote within 1 to 2 working days.</p>
+          </div>
+          <a href="#enquire" class="btn btn--primary" onclick="document.getElementById('tab-school').click()">Request a School Proposal →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Singapore Simplified -->
+    <section id="why-us" class="pillars">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">The Singapore Simplified Way</span>
+            <h2>Clear, warm, and grounded in real local life.</h2>
+          </div>
+          <p>No megaphone crowds, no scripted cliches, and no unexplained local acronyms.</p>
+        </div>
+
+        <div class="pillars-grid">
+          <div class="pillar-col">
+            <div class="pillar-col__num">01</div>
+            <h3>Clear, Not Dumbed Down</h3>
+            <p>We unpack HDB, CPF, NEWater, and local history in crisp English so you leave genuinely understanding how Singapore ticks.</p>
+          </div>
+
+          <div class="pillar-col">
+            <div class="pillar-col__num">02</div>
+            <h3>Wireless Audio Headsets</h3>
+            <p>Walk comfortably at your own pace, take photos, and hear every story clearly without huddling around a shouting guide.</p>
+          </div>
+
+          <div class="pillar-col">
+            <div class="pillar-col__num">03</div>
+            <h3>Tropical Weather Planned</h3>
+            <p>Every route is paced for Singapore’s heat and sudden showers, with shaded walkways, restroom breaks, and sheltered debrief stops.</p>
+          </div>
+
+          <div class="pillar-col">
+            <div class="pillar-col__num">04</div>
+            <h3>Vetted Local Storytellers</h3>
+            <p>Led by trained local guides who know the neighbourhoods firsthand, balancing warmth, research depth, and lively conversation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ + Enquiry Section -->
+    <section id="enquire" class="enquiry-section">
+      <div class="container enquiry-grid">
+        <div id="faq">
+          <span class="eyebrow">Good To Know</span>
+          <h2 style="font-family:var(--font-display);font-size:2rem;font-weight:800;margin:10px 0 10px;line-height:1.15;">Common questions before you walk.</h2>
+          <p style="color:var(--slate);margin:0;">Whether you are visiting Singapore for 48 hours or organising a 100-student cohort, here is how it works.</p>
+
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>What happens if it rains on the day of the tour?</summary>
+              <p>Singapore showers are usually short and tropical. All our routes use sheltered waypoints, linkways, and void decks. Light rain proceeds comfortably with umbrellas or ponchos, and in heavy lightning we adapt smoothly to sheltered stops.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Can I book a private tour for my family, corporate team, or delegation?</summary>
+              <p>Yes. Every walking tour can be booked privately on your preferred date and time, with tailored pacing or thematic focus such as urban planning, food security, or relocation orientation.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Are your Learning Journeys suitable for MOE schools and Vendors@Gov billing?</summary>
+              <p>Yes. We provide complete quotations, RAMS safety sheets, teacher briefing packs, and support Vendors@Gov, InvoiceNow, and PayNow invoicing. Large cohorts are split into engaging groups of 20 to 25 students per guide.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Are wireless audio guides really included?</summary>
+              <p>Yes. For all school groups and public or private groups of 8 or more, we bring our own sanitized wireless audio receivers and earpieces at no extra charge.</p>
+            </details>
+          </div>
+        </div>
+
+        <!-- Flat Editorial Enquiry Panel -->
+        <div class="form-panel">
+          <h3 style="font-family:var(--font-display);font-size:1.35rem;font-weight:800;margin:0 0 6px;">Start an Enquiry</h3>
+          <p style="color:var(--slate);font-size:0.9rem;margin:0 0 20px;">Choose your track below and we will get back to you within 1 business day.</p>
+
+          <div class="form-tabs" role="tablist">
+            <button type="button" id="tab-tourist" class="form-tab is-active">Tourist / Private Walk</button>
+            <button type="button" id="tab-school" class="form-tab">School Learning Journey</button>
+          </div>
+
+          <form id="enquiry-form">
+            <input type="hidden" id="enquiry-mode" value="tourist" />
+
+            <div class="form-row">
+              <div class="field">
+                <label for="enquiry-name">Your Name *</label>
+                <input type="text" id="enquiry-name" placeholder="e.g. Alex Tan" required />
+              </div>
+              <div class="field">
+                <label for="enquiry-email">Email Address *</label>
+                <input type="email" id="enquiry-email" placeholder="you@example.com" required />
+              </div>
+            </div>
+
+            <div id="school-only-fields" class="form-row" style="display:none;">
+              <div class="field">
+                <label for="enquiry-school">School / Institution</label>
+                <input type="text" id="enquiry-school" placeholder="e.g. Raffles Institution / AIS" />
+              </div>
+              <div class="field">
+                <label for="enquiry-level">Level &amp; Subject Focus</label>
+                <input type="text" id="enquiry-level" placeholder="e.g. Sec 3 Geography / NE" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="enquiry-programme">Programme of Interest</label>
+              <select id="enquiry-programme">
+                <option value="">Not sure yet, recommend one for us</option>
+                <option value="SS-T008">SS-T008 · Chinatown, Little India &amp; Kampong Gelam Walk (S$78)</option>
+                <option value="SS-T009">SS-T009 · Hawker Culture Decoded: Street Food Walk (S$118)</option>
+                <option value="SS-F001">SS-F001 · Singapore 101: Colonial Core to Marina Bay (S$68)</option>
+                <option value="SS-T010">SS-T010 · Singapore After Dark: Skyline, Stories &amp; Satay (S$85)</option>
+                <option value="SS-T001">SS-T001 · How 80% Live: Public Housing (HDB) Explained (S$75)</option>
+                <option value="SS-T002">SS-T002 · From Kampong to Metropolis: Kampong Buangkok (S$75)</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="enquiry-date">Preferred Date(s)</label>
+                <input type="date" id="enquiry-date" />
+              </div>
+              <div class="field">
+                <label for="enquiry-pax">Estimated Group Size</label>
+                <input type="number" id="enquiry-pax" min="1" placeholder="e.g. 4 or 40" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="enquiry-notes">Anything else we should know?</label>
+              <textarea id="enquiry-notes" rows="3" placeholder="Preferred timing, learning objectives, accessibility notes, or bus charter request..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn--primary" style="width:100%;">Send Enquiry →</button>
+
+            <div id="form-success" class="form-success" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <a href="#" class="brand-lockup brand-lockup--white">
+            <svg class="brand-lockup__mark" viewBox="0 0 80 88" fill="none" aria-hidden="true">
+              <path d="M62 18H30C20.6 18 13 25.2 13 34C13 42.8 20.6 49.5 30 49.5H50C59.4 49.5 67 56.2 67 65C67 73.8 59.4 80.5 50 80.5H18" stroke="#FFFFFF" stroke-width="7.2" stroke-linecap="round"/>
+              <circle cx="66" cy="18" r="8" fill="#172A45" stroke="#FFFFFF" stroke-width="6"/>
+              <circle cx="14" cy="80.5" r="8" fill="#172A45" stroke="#FFFFFF" stroke-width="6"/>
+            </svg>
+            <span class="brand-lockup__text">
+              <span class="brand-lockup__top">SINGAPORE</span>
+              <span class="brand-lockup__bottom">SIMPLIFIED</span>
+            </span>
+          </a>
+          <p>Making Singapore clear, engaging, and deeply understandable on foot, for curious travellers and school Learning Journeys.</p>
+        </div>
+
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#experiences" data-jump-filter="tourist">Tourist Walking Tours</a></li>
+            <li><a href="#learning-journeys">School Learning Journeys</a></li>
+            <li><a href="#why-us">Why Singapore Simplified</a></li>
+            <li><a href="#enquire">Book or Enquire</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:hello@singaporesimplified.com">hello@singaporesimplified.com</a></li>
+            <li>Singapore · Daily Walks &amp; Private Bookings</li>
+            <li>Also bookable on GetYourGuide, Klook &amp; Viator <em>(coming soon)</em></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>© 2026 Singapore Simplified. All rights reserved.</span>
+        <span>Built in Singapore</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Tour Detail Modal -->
+  <div id="tour-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Programme Details">
+    <div class="modal">
+      <button class="modal__close" onclick="closeTourModal()" aria-label="Close modal">×</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
