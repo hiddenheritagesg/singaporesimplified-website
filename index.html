@@ -7,6 +7,7 @@
   <meta name="description" content="See Singapore. Actually understand it. Free plain-English guides, simple everyday tools, small-group walking tours, and curriculum-aligned Learning Journeys for schools." />
   <link rel="canonical" href="https://singaporesimplified.com/" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://singaporesimplified.com/" />
   <meta property="og:title" content="Singapore Simplified | See Singapore. Actually understand it." />
@@ -14,6 +15,26 @@
   <meta property="og:image" content="https://singaporesimplified.com/images/hero-singapore.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#F4EFE6" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TravelAgency",
+    "name": "Singapore Simplified",
+    "url": "https://singaporesimplified.com/",
+    "logo": "https://singaporesimplified.com/apple-touch-icon.png",
+    "image": "https://singaporesimplified.com/images/hero-singapore.jpg",
+    "description": "Free plain-English Singapore guides, simple everyday tools, small-group walking tours, and curriculum-aligned school Learning Journeys.",
+    "email": "hello@singaporesimplified.com",
+    "telephone": "+6581987480",
+    "areaServed": {
+      "@type": "Country",
+      "name": "Singapore"
+    },
+    "sameAs": [
+      "https://www.instagram.com/singaporesimplified"
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -87,8 +108,8 @@
           </div>
           <figcaption class="hero-photo__caption">
             <div>
-              <strong>Singapore 101: How the City Really Works</strong>
-              <span>3-hour orientation walk · Civic Core, HDB &amp; Hawker Culture</span>
+              <strong>Singapore 101: Colonial Core to Marina Bay</strong>
+              <span>2.5-hour orientation walk · Civic District, Singapore River &amp; Marina Bay</span>
             </div>
             <button class="text-link" onclick="openTourModal('SS-F001')">Inspect route →</button>
           </figcaption>
@@ -358,6 +379,10 @@
 
           <form id="enquiry-form">
             <input type="hidden" id="enquiry-mode" value="tourist" />
+            <div style="position:absolute;left:-9999px;" aria-hidden="true">
+              <label for="enquiry-website">Website</label>
+              <input type="text" id="enquiry-website" name="website" tabindex="-1" autocomplete="off" />
+            </div>
 
             <div class="form-row">
               <div class="field">

@@ -136,7 +136,7 @@ const GUIDES = [
     summary: 'Just tap any contactless Visa or Mastercard on the gantry and bus reader. No tourist pass needed for most visitors.',
     bullets: [
       'Use Apple Pay, Google Pay, or any contactless Visa/Mastercard on every MRT train and public bus.',
-      'Always tap in AND tap out on buses so you are charged the exact distance fare.',
+      'Always tap in and tap out on buses so you are charged the exact distance fare.',
       'Avoid 8:00 to 9:15 AM and 5:45 to 7:00 PM on weekdays if you have large luggage.'
     ]
   },
@@ -386,18 +386,78 @@ document.querySelectorAll('.nav-links a').forEach(link => {
   link.addEventListener('click', () => navbar.classList.remove('is-mobile-open'));
 });
 
-// Form submission
+// Form submission (wired for Google Apps Script Web App; falls back gracefully to email if endpoint not yet configured)
+const ENQUIRY_ENDPOINT = ''; // Paste deployed Google Apps Script Web App URL here
 const form = document.getElementById('enquiry-form');
 const successBox = document.getElementById('form-success');
 
-form.addEventListener('submit', (e) => {
+form.addEventListener('submit', async (e) => {
   e.preventDefault();
-  const name = document.getElementById('enquiry-name').value.trim();
-  const mode = enquiryModeInput.value === 'school' ? 'Learning Journey' : 'Walking Tour';
-  successBox.innerHTML = `<strong>Thank you, ${name || 'there'}.</strong> Your ${mode} enquiry is ready. Connect this form to Formspree, Tally, or Google Apps Script to receive submissions directly in your inbox.`;
-  successBox.classList.add('is-visible');
-  form.reset();
-  setEnquiryMode(enquiryModeInput.value);
+
+  const honeypot = document.getElementById('enquiry-website');
+  if (honeypot && honeypot.value.trim() !== '') {
+    return;
+  }
+
+  const currentMode = enquiryModeInput.value;
+  const payload = {
+    mode: currentMode === 'school' ? 'School Learning Journey' : 'Tourist / Private Walk',
+    name: document.getElementById('enquiry-name').value.trim(),
+    email: document.getElementById('enquiry-email').value.trim(),
+    school: document.getElementById('enquiry-school').value.trim(),
+    level: document.getElementById('enquiry-level').value.trim(),
+    programme: document.getElementById('enquiry-programme').value,
+    preferredDate: document.getElementById('enquiry-date').value,
+    pax: document.getElementById('enquiry-pax').value,
+    notes: document.getElementById('enquiry-notes').value.trim(),
+    sourceUrl: window.location.href,
+    submittedAt: new Date().toISOString()
+  };
+
+  const submitBtn = form.querySelector('button[type="submit"]');
+  const originalBtnText = submitBtn.textContent;
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Sending enquiry...';
+
+  try {
+    if (ENQUIRY_ENDPOINT) {
+      await fetch(ENQUIRY_ENDPOINT, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+
+      successBox.innerHTML = `<strong>Thank you, ${payload.name || 'there'}.</strong> We have received your ${payload.mode} enquiry and will reply to ${payload.email} within 1 business day.`;
+      successBox.classList.add('is-visible');
+      form.reset();
+      setEnquiryMode(currentMode);
+    } else {
+      const subject = encodeURIComponent(`[Singapore Simplified] ${payload.mode} Enquiry: ${payload.programme || 'General'}`);
+      const bodyLines = [
+        `Name: ${payload.name}`,
+        `Email: ${payload.email}`,
+        `Track: ${payload.mode}`,
+        payload.school ? `School / Institution: ${payload.school}` : '',
+        payload.level ? `Level & Subject: ${payload.level}` : '',
+        `Programme: ${payload.programme || 'Recommend one for us'}`,
+        `Preferred Date: ${payload.preferredDate || 'Flexible'}`,
+        `Estimated Group Size: ${payload.pax || 'TBC'}`,
+        '',
+        `Notes: ${payload.notes || 'None'}`
+      ].filter(Boolean).join('\n');
+
+      const mailtoHref = `mailto:hello@singaporesimplified.com?subject=${subject}&body=${encodeURIComponent(bodyLines)}`;
+      successBox.innerHTML = `<strong>Thank you, ${payload.name || 'there'}.</strong> Your enquiry details are ready. <a href="${mailtoHref}" style="color:inherit;text-decoration:underline;font-weight:600;">Click here to send via email</a> or write directly to <a href="mailto:hello@singaporesimplified.com" style="color:inherit;text-decoration:underline;">hello@singaporesimplified.com</a>.`;
+      successBox.classList.add('is-visible');
+    }
+  } catch (err) {
+    successBox.innerHTML = `<strong>Could not send automatically.</strong> Please email us directly at <a href="mailto:hello@singaporesimplified.com" style="color:inherit;text-decoration:underline;">hello@singaporesimplified.com</a> and we will reply within 1 business day.`;
+    successBox.classList.add('is-visible');
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = originalBtnText;
+  }
 });
 
 renderTours('all');
