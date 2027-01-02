@@ -1,8 +1,24 @@
 /* ==========================================================================
-   Singapore Simplified Explore - Flat Editorial Styles
-   Strict brand rules: Passport Sand (#F4EFE6), Civic Navy (#172A45),
-   SG Vermilion (#C83E37), 1px hairlines, sharp 2px-3px corners, zero drop shadows.
+   Singapore Simplified Explore - Eventbrite-Inspired Clean Type & Scale
+   Keeps Passport Sand (#F4EFE6), Civic Navy (#172A45), SG Vermilion (#C83E37),
+   flat 1px hairlines, and exact layout structure. Removes AI-style mono kickers
+   and oversized 800-weight headings in favour of crisp Eventbrite sizing.
    ========================================================================== */
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--vermilion);
+}
 
 .sr-only {
   position: absolute;
@@ -13,14 +29,19 @@
   white-space: nowrap;
 }
 
+.nav-links a {
+  font-size: 14px;
+  font-weight: 500;
+}
+
 .nav-links a.is-current {
   color: var(--vermilion);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 /* Header / Masthead */
 .explore-head {
-  padding: 36px 0 0;
+  padding: 28px 0 0;
   border-bottom: 1px solid var(--rule);
 }
 
@@ -28,24 +49,25 @@
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 28px;
-  margin-bottom: 24px;
+  gap: 24px;
+  margin-bottom: 18px;
 }
 
 .explore-head__title {
-  font-family: var(--font-display);
-  font-size: clamp(1.85rem, 3.2vw, 2.55rem);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.025em;
-  margin: 8px 0 10px;
+  font-family: var(--font-body);
+  font-size: clamp(1.5rem, 2.4vw, 1.95rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  margin: 6px 0 8px;
 }
 
 .explore-head__lead {
   margin: 0;
-  max-width: 660px;
+  max-width: 640px;
   color: var(--slate);
-  font-size: 0.96rem;
+  font-size: 14px;
+  line-height: 1.5;
 }
 
 .explore-head__actions {
@@ -71,14 +93,14 @@
 }
 
 .interests-strip__label {
-  font-family: var(--font-display);
-  font-size: 0.92rem;
-  font-weight: 800;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
   color: var(--navy);
 }
 
 .interests-strip__hint {
-  font-size: 0.82rem;
+  font-size: 13px;
   color: var(--slate);
 }
 
@@ -91,10 +113,10 @@
 .interest-pill {
   background-color: var(--sand-deep);
   border: 1px solid var(--rule-strong);
-  border-radius: 2px;
-  padding: 6px 11px;
-  font-size: 0.82rem;
-  font-weight: 600;
+  border-radius: 3px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
   color: var(--navy);
   cursor: pointer;
   transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
@@ -127,9 +149,9 @@
 }
 
 .events-spotlight__head h2 {
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 800;
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 700;
   margin: 4px 0 0;
 }
 
@@ -161,24 +183,25 @@
 }
 
 .event-card__title {
-  font-family: var(--font-display);
-  font-size: 0.98rem;
-  font-weight: 800;
-  line-height: 1.25;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.32;
   margin: 0 0 6px;
   transition: color 0.14s ease;
 }
 
 .event-card__meta {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--slate);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--vermilion);
   margin-bottom: 6px;
 }
 
 .event-card__desc {
   margin: 0 0 10px;
-  font-size: 0.84rem;
+  font-size: 13.5px;
   color: var(--slate);
   line-height: 1.45;
 }
@@ -258,12 +281,11 @@
 .toggle-chip {
   background: transparent;
   border: 1px solid var(--rule-strong);
-  border-radius: 2px;
-  padding: 8px 12px;
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  border-radius: 3px;
+  padding: 7px 12px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
   color: var(--navy);
   cursor: pointer;
   transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
@@ -407,8 +429,8 @@
 }
 
 .results-status {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-family: var(--font-body);
+  font-size: 13px;
   color: var(--slate);
 }
 
@@ -497,16 +519,15 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  margin-bottom: 5px;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  margin-bottom: 4px;
 }
 
 .place-cat {
   color: var(--vermilion);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .place-cat--parks { color: var(--teal); }
@@ -517,22 +538,23 @@
 
 .place-mrt {
   color: var(--slate);
+  font-weight: 500;
 }
 
 .place-row__title {
-  font-family: var(--font-display);
-  font-size: 1.12rem;
-  font-weight: 800;
-  line-height: 1.24;
-  margin: 0 0 6px;
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.32;
+  margin: 0 0 5px;
   transition: color 0.14s ease;
 }
 
 .place-row__desc {
   margin: 0 0 10px;
-  font-size: 0.89rem;
+  font-size: 14px;
   color: var(--slate);
-  line-height: 1.52;
+  line-height: 1.48;
 }
 
 .place-row__foot {
@@ -550,20 +572,19 @@
 }
 
 .badge {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  padding: 2px 7px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 2px 8px;
   border: 1px solid var(--rule-strong);
-  border-radius: 2px;
+  border-radius: 3px;
   color: var(--navy);
 }
 
 .badge--editorial {
   border-color: var(--vermilion);
   color: var(--vermilion);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .badge--midpoint {
@@ -581,11 +602,11 @@
 .save-btn {
   background: none;
   border: 1px solid var(--rule-strong);
-  border-radius: 2px;
+  border-radius: 3px;
   padding: 4px 10px;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 500;
   color: var(--navy);
   cursor: pointer;
 }
@@ -832,9 +853,10 @@
 }
 
 .explore-cta-band h2 {
-  font-family: var(--font-display);
-  font-size: clamp(1.5rem, 2.6vw, 2rem);
-  margin: 8px 0 8px;
+  font-family: var(--font-body);
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-weight: 700;
+  margin: 6px 0 8px;
   color: var(--white);
 }
 
