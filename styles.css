@@ -193,36 +193,16 @@ button, input, select, textarea {
 .brand-lockup {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
 }
 
-.brand-lockup__mark {
-  width: 34px;
+.brand-lockup__img {
   height: 38px;
-  flex-shrink: 0;
+  width: auto;
+  display: block;
 }
 
-.brand-lockup__text {
-  display: flex;
-  flex-direction: column;
-  line-height: 0.96;
-}
-
-.brand-lockup__top {
-  font-family: var(--font-display);
-  font-size: 19px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  color: var(--navy);
-}
-
-.brand-lockup__bottom {
-  font-family: var(--font-body);
-  font-size: 16.5px;
-  font-weight: 400;
-  letter-spacing: 0.09em;
-  color: var(--vermilion);
-  margin-top: 2px;
+.brand-lockup__img--white {
+  filter: brightness(0) invert(1);
 }
 
 .brand-lockup--white .brand-lockup__top,
