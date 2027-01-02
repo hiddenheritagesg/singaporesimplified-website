@@ -1,0 +1,39 @@
+name: Refresh Explore SG Places & Live Events
+
+on:
+  schedule:
+    # Runs daily at 6:00 AM SGT (22:00 UTC)
+    - cron: "0 22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Refresh Singapore places & live events
+        env:
+          STB_TIH_API_KEY: ${{ secrets.STB_TIH_API_KEY }}
+        run: python3 scripts/refresh_explore.py
+
+      - name: Commit & push updated explore/data.js if changed
+        run: |
+          git config user.name "Singapore Simplified Bot"
+          git config user.email "singaporesimplifiedsg@gmail.com"
+          git add explore/data.js
+          if git diff --cached --quiet; then
+            echo "No changes to explore/data.js"
+          else
+            git commit -m "chore: daily refresh of SG live events and places"
+            git push
+          fi

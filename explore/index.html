@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Explore Singapore Map | 550+ Places, Hawkers &amp; Hidden Gems | Singapore Simplified</title>
-  <meta name="description" content="Free interactive Singapore map powered by official OneMap and open government data. Filter 550+ hawker centres, monuments, museums, parks, rainy-day spots, and find the best place to meet in the middle." />
+  <title>Explore Singapore Map &amp; Live Events | 1,000+ Places &amp; Things to Do | Singapore Simplified</title>
+  <meta name="description" content="Free interactive Singapore map with live daily events, hawker centres, independent cafes, galleries, climbing gyms, parks, monuments, social enterprises, and a Meet-in-the-Middle MRT finder." />
   <link rel="canonical" href="https://singaporesimplified.com/explore/" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://singaporesimplified.com/explore/" />
-  <meta property="og:title" content="Explore Singapore Map | Singapore Simplified" />
-  <meta property="og:description" content="550+ official and curated Singapore places, MRT distances, rainy-day spots, Surprise Me, and Meet-in-the-Middle finder." />
+  <meta property="og:title" content="Explore Singapore Map &amp; Live Events | Singapore Simplified" />
+  <meta property="og:description" content="1,000+ Singapore places &amp; live events updated daily, with nearest MRT distances, Meet-in-the-Middle finder, and zero-login trip plans." />
   <meta property="og:image" content="https://singaporesimplified.com/images/hero-singapore.jpg" />
   <meta name="theme-color" content="#F4EFE6" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -39,7 +39,7 @@
       </a>
 
       <ul class="nav-links">
-        <li><a href="./" class="is-current">Explore Map</a></li>
+        <li><a href="./" class="is-current">Explore &amp; Events</a></li>
         <li><a href="../#guides">Free Guides</a></li>
         <li><a href="../#tools">Tools &amp; Apps</a></li>
         <li><a href="../#experiences">Walking Tours</a></li>
@@ -66,10 +66,10 @@
       <div class="container">
         <div class="explore-head__top">
           <div>
-            <span class="eyebrow">Singapore Explore · Official Open Data &amp; Local Guide Picks</span>
+            <span class="eyebrow">Singapore Explore · <span id="updated-stamp">Updated Daily</span></span>
             <h1 class="explore-head__title">Find somewhere worth going in Singapore.</h1>
             <p class="explore-head__lead">
-              Browse <strong id="total-count">550</strong> hawker centres, national monuments, historic sites, parks, libraries, and local hidden gems on an interactive OneMap, complete with nearest MRT stops and a Meet-in-the-Middle finder.
+              Browse <strong id="total-count">1,000+</strong> live events, hawker centres, independent cafes, galleries, climbing gyms, monuments, parks, and social enterprises on an interactive OneMap, with nearest MRT stops and a Meet-in-the-Middle finder.
             </p>
           </div>
           <div class="explore-head__actions">
@@ -79,16 +79,28 @@
           </div>
         </div>
 
+        <!-- Zero-Login Interest Personalisation Strip -->
+        <div class="interests-strip">
+          <div class="interests-strip__head">
+            <span class="interests-strip__label">What are you into?</span>
+            <span class="interests-strip__hint" id="interests-hint">Pick 1 or more to personalise your feed (saved locally, no sign-up needed)</span>
+            <button type="button" id="btn-clear-interests" class="text-link" hidden>Clear interests</button>
+          </div>
+          <div id="interests-bar" class="interests-bar" role="group" aria-label="Personalise by interests"></div>
+        </div>
+
         <!-- Search + Quick Toggles -->
         <div class="explore-controls">
           <div class="search-wrap">
-            <label for="place-search" class="sr-only">Search places or MRT stations</label>
-            <input type="search" id="place-search" placeholder="Search places, hawkers, monuments, or MRT stations (e.g. Chinatown, Maxwell, Bishan)..." autocomplete="off" />
+            <label for="place-search" class="sr-only">Search events, places, or MRT stations</label>
+            <input type="search" id="place-search" placeholder="Search events, hawkers, cafes, climbing, galleries, or MRT stations (e.g. Bugis, Maxwell, jazz, pottery)..." autocomplete="off" />
           </div>
           <div class="toggle-group" role="group" aria-label="Quick filters">
+            <button type="button" class="toggle-chip" data-toggle="onToday">On Today</button>
+            <button type="button" class="toggle-chip" data-toggle="thisWeekend">This Weekend</button>
             <button type="button" class="toggle-chip" data-toggle="free">Free Entry</button>
             <button type="button" class="toggle-chip" data-toggle="hiddenGem">Hidden Gems</button>
-            <button type="button" class="toggle-chip" data-toggle="rainyDay">Rainy-Day Friendly</button>
+            <button type="button" class="toggle-chip" data-toggle="rainyDay">Rainy-Day</button>
             <button type="button" class="toggle-chip" data-toggle="nearMrt">Near MRT (&lt;600m)</button>
           </div>
         </div>
@@ -99,7 +111,7 @@
             <div>
               <span class="eyebrow">Group Midpoint Finder</span>
               <h2>Meet in the Middle</h2>
-              <p>Add 2 to 5 people's starting MRT stations. We calculate the central meeting point and rank the closest hawker centres, parks, and heritage spots for everyone.</p>
+              <p>Add 2 to 5 people's starting MRT stations. We calculate the central meeting point and rank the closest live events, hawker centres, cafes, and heritage spots for everyone.</p>
             </div>
             <div class="meetup-presets">
               <span class="meetup-presets__label">Quick try:</span>
@@ -123,18 +135,23 @@
 
         <!-- Category Tabs -->
         <div class="explore-tabs-bar">
-          <div class="filter-bar explore-tabs" role="tablist" aria-label="Place categories">
-            <button class="filter-btn is-active" data-cat="all">All Places</button>
+          <div class="filter-bar explore-tabs" role="tablist" aria-label="Place and event categories">
+            <button class="filter-btn is-active" data-cat="all">All</button>
+            <button class="filter-btn" data-cat="events">Live Events (<span id="events-tab-count">0</span>)</button>
             <button class="filter-btn" data-cat="editorial">Editorial Picks</button>
-            <button class="filter-btn" data-cat="food">Food &amp; Hawkers</button>
-            <button class="filter-btn" data-cat="heritage">Heritage &amp; Monuments</button>
-            <button class="filter-btn" data-cat="parks">Parks &amp; Outdoors</button>
-            <button class="filter-btn" data-cat="attractions">Landmarks</button>
-            <button class="filter-btn" data-cat="learning">Museums &amp; Libraries</button>
+            <button class="filter-btn" data-cat="food">Hawkers</button>
+            <button class="filter-btn" data-cat="cafes">Cafes</button>
+            <button class="filter-btn" data-cat="arts">Arts &amp; Music</button>
+            <button class="filter-btn" data-cat="heritage">Heritage</button>
+            <button class="filter-btn" data-cat="parks">Parks</button>
+            <button class="filter-btn" data-cat="sports">Sports</button>
+            <button class="filter-btn" data-cat="hobbies">Hobbies</button>
+            <button class="filter-btn" data-cat="community">Social Impact</button>
+            <button class="filter-btn" data-cat="learning">Libraries &amp; Museums</button>
           </div>
 
           <div class="explore-meta-right">
-            <span id="results-status" class="results-status">Showing 550 places</span>
+            <span id="results-status" class="results-status">Loading listings...</span>
             <div class="mobile-view-switch" role="group" aria-label="Switch list or map view">
               <button type="button" class="view-btn is-active" data-view="list">List</button>
               <button type="button" class="view-btn" data-view="map">Map</button>
@@ -144,14 +161,28 @@
       </div>
     </section>
 
+    <!-- Live Events Spotlight Strip (Horizontal Editorial Strip, Zero Drop Shadows) -->
+    <section id="events-spotlight" class="events-spotlight">
+      <div class="container">
+        <div class="events-spotlight__head">
+          <div>
+            <span class="eyebrow">Happening Now &amp; Coming Up · Refreshed Daily</span>
+            <h2>Live Events in Singapore</h2>
+          </div>
+          <button type="button" id="btn-see-all-events" class="text-link">See all live events →</button>
+        </div>
+        <div id="events-strip" class="events-strip"></div>
+      </div>
+    </section>
+
     <!-- Main Split Workspace: Editorial Directory + Sticky OneMap -->
     <section class="explore-workspace">
       <div class="container explore-workspace__grid" id="workspace-grid" data-mobile-view="list">
-        <!-- Left: Scrollable Editorial Places List -->
+        <!-- Left: Scrollable Editorial Places & Events List -->
         <div class="places-pane">
           <div id="places-list" class="places-list"></div>
           <div class="load-more-wrap">
-            <button type="button" id="btn-load-more" class="btn btn--outline" hidden>Load more places</button>
+            <button type="button" id="btn-load-more" class="btn btn--outline" hidden>Load more</button>
           </div>
         </div>
 
@@ -166,13 +197,13 @@
           </div>
           <div id="sg-map" class="sg-map"></div>
           <div class="map-legend">
-            <span><i class="dot dot--vermilion"></i> Editorial Pick</span>
-            <span><i class="dot dot--brass"></i> Food &amp; Hawker</span>
-            <span><i class="dot dot--navy"></i> Heritage &amp; Landmark</span>
-            <span><i class="dot dot--teal"></i> Parks &amp; Learning</span>
+            <span><i class="dot dot--vermilion"></i> Live Event / Editorial Pick</span>
+            <span><i class="dot dot--brass"></i> Food, Cafes &amp; Hobbies</span>
+            <span><i class="dot dot--navy"></i> Heritage, Arts &amp; Landmarks</span>
+            <span><i class="dot dot--teal"></i> Parks, Sports &amp; Community</span>
           </div>
           <p class="map-attribution-note">
-            Map tiles by Singapore Land Authority (OneMap). Open datasets from NEA, NHB, STB, NParks, and NLB via Data.gov.sg.
+            Map tiles by Singapore Land Authority (OneMap). Open data from NEA, NHB, STB, NParks, NLB, OpenStreetMap SG, and daily live Singapore event feeds.
           </p>
         </aside>
       </div>
@@ -199,13 +230,13 @@
     <div class="container">
       <div class="footer__bottom" style="border-top:none;padding-top:0;">
         <span>© 2026 Singapore Simplified · <a href="../" style="text-decoration:underline;">Back to Home</a></span>
-        <span>Built in Singapore · Powered by OneMap &amp; SG Open Data</span>
+        <span>Built in Singapore · Powered by OneMap, SG Open Data &amp; Daily Event Feeds</span>
       </div>
     </div>
   </footer>
 
-  <!-- Place Detail Modal -->
-  <div id="place-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Place Details">
+  <!-- Place / Event Detail Modal -->
+  <div id="place-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Details">
     <div class="modal explore-modal">
       <button class="modal__close" id="close-place-modal" aria-label="Close modal">×</button>
       <div id="place-modal-body"></div>
@@ -218,7 +249,7 @@
       <button class="modal__close" id="close-plan-modal" aria-label="Close plan modal">×</button>
       <span class="eyebrow">Saved Locally · No Account Needed</span>
       <h3 style="margin:6px 0 8px;">My Singapore Plan</h3>
-      <p style="color:var(--slate);font-size:0.9rem;margin:0 0 18px;">Save places as you browse, then copy a shareable link to send your itinerary to friends or travel partners.</p>
+      <p style="color:var(--slate);font-size:0.9rem;margin:0 0 18px;">Save places and upcoming events as you browse, then copy a shareable link to send your itinerary to friends or travel partners.</p>
       <div id="plan-list" class="plan-list"></div>
       <div class="plan-actions">
         <button type="button" id="btn-copy-plan" class="btn btn--primary btn--sm">Copy Shareable Link</button>
