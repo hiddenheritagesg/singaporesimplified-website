@@ -24,6 +24,7 @@ jobs:
       - name: Refresh Singapore places & live events
         env:
           STB_TIH_API_KEY: ${{ secrets.STB_TIH_API_KEY }}
+          LTA_DATAMALL_API_KEY: ${{ secrets.LTA_DATAMALL_API_KEY }}
         run: python3 scripts/refresh_explore.py
 
       - name: Commit & push updated explore/data.js if changed

@@ -581,6 +581,7 @@
         ${p.isEvent ? `<div><strong>When</strong><br><span style="color:var(--slate)">${escapeHtml(formatEventWindow(p))}</span></div>` : ''}
         ${p.venue ? `<div><strong>Venue</strong><br><span style="color:var(--slate)">${escapeHtml(p.venue)}</span></div>` : ''}
         <div><strong>Nearest MRT</strong><br><span style="color:var(--slate)">${escapeHtml(p.mrt)} MRT (${formatDist(p.mrtDist || 0)})${p.mrtExit ? ' · ' + escapeHtml(p.mrtExit) : ''}</span></div>
+        ${p.busCode ? `<div><strong>Nearest Bus Stop</strong><br><span style="color:var(--slate)">${escapeHtml(p.busName)} (${escapeHtml(p.busCode)}) · ${formatDist(p.busDist || 0)}</span></div>` : ''}
         <div><strong>Entry</strong><br><span style="color:var(--slate)">${p.free ? 'Free entry' : 'Ticketed / paid'}${p.rainyDay ? ' · Rainy-day friendly' : ''}</span></div>
         ${p.bestTime ? `<div><strong>Best Time to Go</strong><br><span style="color:var(--slate)">${escapeHtml(p.bestTime)}</span></div>` : ''}
         ${p.address ? `<div><strong>Address</strong><br><span style="color:var(--slate)">${escapeHtml(p.address)}</span></div>` : ''}

@@ -597,6 +597,60 @@ def fetch_osm_lifestyle(seen_names):
     print("OSM lifestyle added:", counts)
     return added
 
+def load_lta_bus_stops(api_key):
+    cache_path = os.path.join(CACHE_DIR, "lta_bus_stops.json")
+    if os.path.exists(cache_path) and (time.time() - os.path.getmtime(cache_path) < 7 * 86400):
+        with open(cache_path, encoding="utf-8") as f:
+            return json.load(f)
+    stops = []
+    skip = 0
+    try:
+        while True:
+            url = f"https://datamall2.mytransport.sg/ltaodataservice/BusStops?$skip={skip}" if skip else "https://datamall2.mytransport.sg/ltaodataservice/BusStops"
+            req = urllib.request.Request(url, headers={"AccountKey": api_key, "Accept": "application/json", "User-Agent": "SingaporeSimplified/1.0"})
+            with urllib.request.urlopen(req, timeout=15) as r:
+                batch = json.loads(r.read().decode("utf-8")).get("value", [])
+            if not batch:
+                break
+            for s in batch:
+                lat, lng = float(s.get("Latitude", 0)), float(s.get("Longitude", 0))
+                if 1.15 < lat < 1.50 and 103.55 < lng < 104.10:
+                    stops.append({
+                        "code": str(s.get("BusStopCode", "")),
+                        "name": clean_text(s.get("Description", "")),
+                        "road": clean_text(s.get("RoadName", "")),
+                        "lat": lat,
+                        "lng": lng,
+                    })
+            if len(batch) < 500:
+                break
+            skip += 500
+        if stops:
+            with open(cache_path, "w", encoding="utf-8") as f:
+                json.dump(stops, f, ensure_ascii=False)
+            print(f"LTA DataMall BusStops loaded: {len(stops)} stops")
+    except Exception as e:
+        print(f"LTA DataMall BusStops skipped: {e}")
+        return []
+    return stops
+
+def enrich_nearest_bus_stops(items, bus_stops):
+    for item in items:
+        lat, lng = item["lat"], item["lng"]
+        best = None
+        best_d = 10**9
+        for bs in bus_stops:
+            if abs(bs["lat"] - lat) > 0.015 or abs(bs["lng"] - lng) > 0.015:
+                continue
+            d = haversine_m(lat, lng, bs["lat"], bs["lng"])
+            if d < best_d:
+                best_d = d
+                best = bs
+        if best:
+            item["busCode"] = best["code"]
+            item["busName"] = best["name"]
+            item["busDist"] = best_d
+
 def build_all():
     places = []
     seen = set()
@@ -709,6 +763,13 @@ def build_all():
 
     # Fetch live Singapore time-bound events
     events = fetch_live_events()
+
+    # Optional LTA DataMall BusStops enrichment (auto-activates when LTA_DATAMALL_API_KEY is active)
+    lta_key = os.environ.get("LTA_DATAMALL_API_KEY", "").strip()
+    if lta_key:
+        bus_stops = load_lta_bus_stops(lta_key)
+        if bus_stops:
+            enrich_nearest_bus_stops(places + events, bus_stops)
 
     payload = {
         "updatedAt": NOW_SGT.strftime("%Y-%m-%d %H:%M SGT"),
